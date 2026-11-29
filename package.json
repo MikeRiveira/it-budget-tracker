@@ -1,0 +1,9 @@
+{
+  "name": "it-budget-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Track software renewals, seats and IT costs per store, in the browser.",
+  "scripts": { "test": "node --test tests/*.test.mjs" },
+  "license": "MIT"
+}

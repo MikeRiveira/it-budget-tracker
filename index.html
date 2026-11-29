@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IT Budget Tracker</title>
+<meta name="description" content="Track software renewals, seats and IT costs per store. Runs in your browser; your data stays on your device.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563eb'/%3E%3Cpath d='M9 22V12m7 10V8m7 14v-6' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <div>
+      <h1>IT Budget Tracker</h1>
+      <p class="muted">Renewals, seats and costs for <span id="org">Demo Auto Group</span>. Data stays in this browser.</p>
+    </div>
+    <div class="actions">
+      <button id="add" class="primary">Add item</button>
+      <button id="export">Export CSV</button>
+      <label class="button">Import CSV<input id="import" type="file" accept=".csv,text/csv" hidden></label>
+      <button id="reset" class="ghost">Reset demo</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="cards" id="cards" aria-label="Summary"></section>
+
+  <section class="grid2">
+    <div class="panel">
+      <h2>Spend by category</h2>
+      <div id="by-category" class="bars"></div>
+    </div>
+    <div class="panel">
+      <h2>Spend by store</h2>
+      <div id="by-store" class="bars"></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="table-head">
+      <h2>Subscriptions and renewals</h2>
+      <div class="filters">
+        <input id="q" type="search" placeholder="Search vendor, product, notes" aria-label="Search">
+        <select id="f-category" aria-label="Category"></select>
+        <select id="f-window" aria-label="Renewal window">
+          <option value="">Any renewal date</option>
+          <option value="1">Overdue or within 30 days</option>
+          <option value="3">Within 90 days</option>
+          <option value="waste">Has unused seats</option>
+        </select>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table id="table">
+        <thead>
+          <tr>
+            <th data-sort="product">Product</th>
+            <th data-sort="category">Category</th>
+            <th data-sort="store">Store</th>
+            <th data-sort="seats" class="num">Seats</th>
+            <th data-sort="annual" class="num">Per year</th>
+            <th data-sort="waste" class="num">Unused</th>
+            <th data-sort="renewal">Renews</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p id="empty" class="muted" hidden>No items match. Clear the filters or add one.</p>
+  </section>
+
+  <footer class="muted small">
+    Demo data is fictional and prices are illustrative. Your edits are saved only in this browser; export a CSV to keep a copy.
+    <a href="https://github.com/MikeRiveira/it-budget-tracker">Source on GitHub</a>
+  </footer>
+</main>
+
+<dialog id="dialog">
+  <form method="dialog" id="form">
+    <h2 id="dialog-title">Add item</h2>
+    <div class="form-grid">
+      <label>Vendor<input name="vendor" required maxlength="80"></label>
+      <label>Product<input name="product" required maxlength="120"></label>
+      <label>Category<select name="category"></select></label>
+      <label>Store<input name="store" list="stores" placeholder="All stores" maxlength="80"></label>
+      <label>Seats or units<input name="seats" type="number" min="0" step="1" required></label>
+      <label>Seats in use<input name="used" type="number" min="0" step="1" placeholder="All"></label>
+      <label>Cost per seat or unit ($)<input name="unitCost" type="number" min="0" step="0.01" required></label>
+      <label>Billed<select name="billing"><option value="monthly">Monthly</option><option value="annual">Yearly</option></select></label>
+      <label>Renewal date<input name="renewal" type="date"></label>
+      <label>Owner<input name="owner" maxlength="60"></label>
+      <label class="check"><input name="autoRenew" type="checkbox"> Renews automatically</label>
+      <label class="wide">Notes<input name="notes" maxlength="200"></label>
+    </div>
+    <datalist id="stores"></datalist>
+    <div class="dialog-actions">
+      <button type="button" id="delete" class="danger" hidden>Delete</button>
+      <span class="spacer"></span>
+      <button value="cancel" formnovalidate>Cancel</button>
+      <button value="save" class="primary">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
