@@ -62,3 +62,19 @@ test("money formatting", async () => {
   assert.equal(money(3.25, true), "$3.25");
   assert.equal(money(22, true), "$22");
 });
+
+test("renewal days use the local calendar day", async () => {
+  const { localDate } = await import("../calc.js");
+  const lateEvening = new Date(2026, 10, 28, 23, 30); // 11:30 PM local time on Nov 28
+  assert.equal(localDate(lateEvening), "2026-11-28");
+  assert.equal(daysUntil("2026-11-29", lateEvening), 1);
+});
+
+test("bad renewal dates count as no date", () => {
+  assert.equal(daysUntil("next spring", TODAY), null);
+  assert.equal(renewalStatus({ renewal: "2026-13-45" }, TODAY).label, "No date");
+});
+
+test("export quotes carriage returns", () => {
+  assert.match(toCSV([{ notes: "line1\rline2" }]), /"line1\rline2"/);
+});

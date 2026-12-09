@@ -1,6 +1,6 @@
 {
   "name": "it-budget-tracker",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "description": "Track software renewals, seats and IT costs per store, in the browser.",
