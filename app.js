@@ -1,4 +1,4 @@
-import { CATEGORIES, annualCost, money, parseCSV, renewalStatus, summarize, toCSV, unusedSeats, wasteAnnual } from "./calc.js";
+import { CATEGORIES, annualCost, localDate, money, parseCSV, renewalStatus, summarize, toCSV, unusedSeats, wasteAnnual } from "./calc.js";
 
 const KEY = "it-budget-tracker:v1";
 const $ = (sel) => document.querySelector(sel);
@@ -18,8 +18,8 @@ async function loadDemo() {
   const res = await fetch("data/demo.json");
   const { items: demo } = await res.json();
   return demo.map(({ renewalInDays, ...item }) => {
-    const d = new Date(today.getTime() + renewalInDays * 86400000);
-    return { ...item, renewal: d.toISOString().slice(0, 10) };
+    const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + renewalInDays);
+    return { ...item, renewal: localDate(d) };
   });
 }
 
@@ -163,7 +163,7 @@ $("#delete").addEventListener("click", () => {
 $("#add").addEventListener("click", () => openDialog());
 $("#export").addEventListener("click", () => {
   const blob = new Blob([toCSV(items)], { type: "text/csv" });
-  const a = el("a", { href: URL.createObjectURL(blob), download: `it-budget-${today.toISOString().slice(0, 10)}.csv` });
+  const a = el("a", { href: URL.createObjectURL(blob), download: `it-budget-${localDate(today)}.csv` });
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 });

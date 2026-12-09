@@ -27,10 +27,17 @@ export function wasteAnnual(item) {
   return unusedSeats(item) * (perSeatYear || 0);
 }
 
+/** YYYY-MM-DD for the user's own calendar day (toISOString would give tomorrow's UTC date in a US evening). */
+export function localDate(d) {
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
 export function daysUntil(dateStr, today) {
-  if (!dateStr) return null;
+  if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return null;
   const d = new Date(dateStr + "T00:00:00Z");
-  const t = new Date(today.toISOString().slice(0, 10) + "T00:00:00Z");
+  if (Number.isNaN(d.getTime())) return null;
+  const t = new Date(localDate(today) + "T00:00:00Z");
   return Math.round((d - t) / DAY);
 }
 
@@ -71,7 +78,7 @@ function csvCell(v) {
   const s = v == null ? "" : String(v);
   // Neutralize spreadsheet formulas so an exported file can't run anything when opened.
   const safe = /^[=+\-@\t\r]/.test(s) ? "'" + s : s;
-  return /[",\n]/.test(safe) ? '"' + safe.replace(/"/g, '""') + '"' : safe;
+  return /[",\n\r]/.test(safe) ? '"' + safe.replace(/"/g, '""') + '"' : safe;
 }
 
 export function toCSV(items) {
